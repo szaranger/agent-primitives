@@ -1,5 +1,7 @@
 # AI Agent Primitives & Latent Communication MAS
 
+Project site: [https://szaranger.github.io/agent-primitives/](https://szaranger.github.io/agent-primitives/)
+
 A modular framework and distributed gRPC architecture for Multi-Agent Systems (MAS) implementing reusable Agent Primitives and direct KV-Cache Latent State Communication.
 
 Instead of passing natural-language strings between agents, this project is designed around **latent messages** — raw KV-cache or hidden-state tensors exchanged directly between agents. This removes the lossy decode/re-encode round-trip and reduces token overhead in multi-agent pipelines.
@@ -25,6 +27,7 @@ agent-primitives/
 │   └── base.py             # LatentMessage + BaseAgent interface
 ├── network/
 │   └── circuit_breaker.py  # AsyncCircuitBreaker resilience primitive
+├── docs/                   # GitHub Pages site
 ├── pyproject.toml          # Package metadata & dependencies
 └── README.md
 ```
@@ -34,7 +37,7 @@ agent-primitives/
 Requires Python 3.9+.
 
 ```bash
-git clone https://github.com/your-org/agent-primitives.git
+git clone https://github.com/szaranger/agent-primitives.git
 cd agent-primitives
 pip install -e .
 ```

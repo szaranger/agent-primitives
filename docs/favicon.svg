@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a3445"/>
+      <stop offset="100%" stop-color="#171d29"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#FFC97A"/>
+      <stop offset="100%" stop-color="#E39A3A"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#A89AFF"/>
+      <stop offset="100%" stop-color="#6D5AE6"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F0B45C"/>
+      <stop offset="100%" stop-color="#8B7CFF"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="0.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <!-- ambient glow -->
+  <circle cx="10" cy="10" r="7" fill="#7B6CFF" fill-opacity="0.18"/>
+  <circle cx="23" cy="22" r="6" fill="#F0B45C" fill-opacity="0.12"/>
+
+  <!-- Source tensor (left) -->
+  <g>
+    <rect x="4.2" y="7.2" width="4.4" height="4.4" rx="1.2" fill="url(#amber)"/>
+    <rect x="9.4" y="7.2" width="4.4" height="4.4" rx="1.2" fill="url(#violet)" fill-opacity="0.9"/>
+    <rect x="4.2" y="12.4" width="4.4" height="4.4" rx="1.2" fill="url(#violet)" fill-opacity="0.9"/>
+    <rect x="9.4" y="12.4" width="4.4" height="4.4" rx="1.2" fill="url(#amber)"/>
+    <!-- subtle inner highlight -->
+    <rect x="4.7" y="7.7" width="3.4" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="9.9" y="12.9" width="3.4" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Connection / latent bus -->
+  <g filter="url(#glow)">
+    <path d="M14.8 12 L18.2 12" stroke="url(#signal)" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="16.5" cy="12" r="1.3" fill="#FFE3A8"/>
+    <circle cx="16.5" cy="12" r="0.65" fill="#FFFFFF"/>
+  </g>
+  <!-- motion trail -->
+  <circle cx="14.6" cy="12" r="0.7" fill="#F0B45C" fill-opacity="0.5"/>
+  <circle cx="18.4" cy="12" r="0.7" fill="#8B7CFF" fill-opacity="0.6"/>
+
+  <!-- Destination tensor (right) -->
+  <g>
+    <rect x="18.2" y="15.2" width="4.4" height="4.4" rx="1.2" fill="url(#amber)"/>
+    <rect x="23.4" y="15.2" width="4.4" height="4.4" rx="1.2" fill="url(#violet)" fill-opacity="0.9"/>
+    <rect x="18.2" y="20.4" width="4.4" height="4.4" rx="1.2" fill="url(#violet)" fill-opacity="0.9"/>
+    <rect x="23.4" y="20.4" width="4.4" height="4.4" rx="1.2" fill="url(#amber)"/>
+    <rect x="18.7" y="15.7" width="3.4" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.18"/>
+    <rect x="23.9" y="20.9" width="3.4" height="1.2" rx="0.6" fill="#FFFFFF" fill-opacity="0.18"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#FFFFFF">
+    <circle cx="25.8" cy="6.6" r="0.7" fill-opacity="0.9"/>
+    <circle cx="27.2" cy="8.2" r="0.35" fill-opacity="0.6"/>
+    <circle cx="6.2" cy="24.8" r="0.45" fill-opacity="0.35"/>
+  </g>
+</svg>

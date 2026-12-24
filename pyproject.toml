@@ -9,6 +9,7 @@ description = "Reusable latent building blocks and distributed KV-cache communic
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Apache-2.0" }
+authors = [{ name = "Sean Amarasinghe" }]
 dependencies = [
     "torch>=2.0.0",
     "transformers>=4.30.0",
@@ -17,3 +18,7 @@ dependencies = [
     "redis>=4.5.0",
     "python-consul>=1.1.0"
 ]
+
+[project.urls]
+Homepage = "https://szaranger.github.io/agent-primitives/"
+Repository = "https://github.com/szaranger/agent-primitives"

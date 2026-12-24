@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>agent-primitives</title>
+    <meta
+      name="description"
+      content="Python scaffold for multi-agent systems that pass KV-cache tensors between agents instead of decoded text."
+    />
+    <meta name="author" content="Sean Amarasinghe" />
+    <meta property="og:title" content="agent-primitives" />
+    <meta
+      property="og:description"
+      content="Python scaffold for multi-agent systems that pass KV-cache tensors between agents instead of decoded text."
+    />
+    <meta property="og:url" content="https://szaranger.github.io/agent-primitives/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Spline+Sans+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./index.html">
+          <img src="./favicon.svg" alt="" width="30" height="30" />
+          agent-primitives
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+        <nav id="site-nav" class="site-nav" data-nav aria-label="Primary">
+          <a href="#why">Why latent</a>
+          <a href="#primitives">Primitives</a>
+          <a href="#usage">Usage</a>
+          <a href="#install">Install</a>
+          <a href="#status">Status</a>
+          <a class="nav-github" href="https://github.com/szaranger/agent-primitives" aria-label="GitHub repository">
+            <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Latent-first multi-agent primitives</p>
+          <h1>Agents pass <span class="text-glow">hidden state</span>, not sentences.</h1>
+          <p class="lede">
+            This Python scaffold is built around latent messages: KV-cache or
+            hidden-state tensors handed from one agent to the next. The current
+            code defines the message and agent interfaces. Distributed transport
+            is still on the roadmap.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#usage">
+              <span>Read the usage</span>
+              <svg class="icon icon-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-quiet" href="#install">
+              <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2h16v-2"/></svg>
+              <span>Clone and install</span>
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Project at a glance">
+            <div class="stat">
+              <span class="stat-value">3</span>
+              <span class="stat-label">core primitives</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">1</span>
+              <span class="stat-label">tensor handoff</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">0</span>
+              <span class="stat-label">text round-trips</span>
+            </div>
+          </div>
+          <p class="hero-note">
+            Python 3.9 or later. Install from this repository. The package is
+            not on PyPI.
+          </p>
+        </div>
+
+        <figure class="handoff" aria-labelledby="handoff-caption">
+          <div class="handoff-top">
+            <p class="handoff-pill"><span class="pill-live" aria-hidden="true"></span>Live handoff</p>
+            <figcaption id="handoff-caption">
+              A slice of hidden state moves from reasoner-1 to planner-1 without
+              being decoded into tokens.
+            </figcaption>
+          </div>
+          <div class="handoff-stage">
+            <div class="cache-panel">
+              <p class="cache-name"><span class="agent-dot" aria-hidden="true"></span>reasoner-1</p>
+              <div class="tensor-grid" data-cache-source aria-hidden="true"></div>
+              <p class="cache-shape">torch.Size([1, 32, 4096])</p>
+            </div>
+            <div class="latent-bus" aria-hidden="true">
+              <span class="bus-label">latent bus</span>
+              <span class="bus-track"><span class="bus-signal" data-bus-signal></span></span>
+            </div>
+            <div class="cache-panel">
+              <p class="cache-name"><span class="agent-dot agent-dot-dest" aria-hidden="true"></span>planner-1</p>
+              <div class="tensor-grid" data-cache-dest aria-hidden="true"></div>
+              <p class="cache-shape">same tensor, plus metadata</p>
+            </div>
+          </div>
+          <div class="handoff-controls">
+            <p data-handoff-status>reasoner-1 writes a KV-cache slice.</p>
+            <button class="btn btn-quiet" type="button" data-handoff-replay>
+              Replay handoff
+            </button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="wrap section" id="why" data-reveal>
+        <p class="section-kicker">Why latent</p>
+        <h2>Text round-trips throw away the state you just computed.</h2>
+        <p class="section-lede">
+          Conventional multi-agent systems talk in tokens. Agent A decodes its
+          hidden state into a string. Agent B encodes that string again. The
+          round-trip is slower, and it drops structure that lived in the tensor.
+        </p>
+        <div class="paths">
+          <article class="path path-text" data-reveal>
+            <h3 class="path-title">
+              <span class="path-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h11a4 4 0 0 1 0 8h-1"/><path d="m16 19 4-4-4-4"/><path d="M20 15H9a4 4 0 0 1 0-8h1" opacity=".45"/></svg>
+              </span>
+              Text path
+            </h3>
+            <ol>
+              <li>Hidden state is decoded into tokens.</li>
+              <li>The tokens travel as a natural-language message.</li>
+              <li>The next agent encodes those tokens back into state.</li>
+            </ol>
+            <p>
+              Each hop rewrites the representation. Routing metadata has to be
+              stuffed into the same string, or carried beside it.
+            </p>
+          </article>
+          <article class="path path-latent" data-reveal>
+            <h3 class="path-title">
+              <span class="path-icon path-icon-latent" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+              </span>
+              Latent path
+            </h3>
+            <ol>
+              <li><code>process()</code> returns a <code>LatentMessage</code>.</li>
+              <li><code>tensor_state</code> holds the KV-cache or hidden state.</li>
+              <li><code>metadata</code> carries source and kind for routing.</li>
+            </ol>
+            <p>
+              Downstream code reads the tensor directly. The intended design
+              keeps that handoff as the unit of inter-agent communication.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" id="primitives" data-reveal>
+        <p class="section-kicker">The primitives</p>
+        <h2>Three pieces are in the repository today.</h2>
+        <p class="section-lede">
+          The interfaces are small enough to build against. The circuit breaker
+          currently stores configuration and state. It does not yet wrap a remote
+          call.
+        </p>
+
+        <div class="primitive" data-reveal>
+          <div>
+            <h3 class="primitive-title">
+              <span class="primitive-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V9a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 9v6a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 15Z"/><path d="m3.3 7.3 8.7 5 8.7-5"/><path d="M12 22.1V12.3"/></svg>
+              </span>
+              <code>LatentMessage</code>
+            </h3>
+            <p>
+              Holds <code>tensor_state</code> and optional <code>metadata</code>.
+              Metadata defaults to an empty dict. This is the object agents
+              exchange instead of a decoded string.
+            </p>
+          </div>
+          <pre class="code-block"><code><span class="tok-kw">class</span> <span class="tok-cls">LatentMessage</span>:
+    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-self">self</span>, tensor_state, metadata=<span class="tok-kw">None</span>):
+        <span class="tok-self">self</span>.tensor_state = tensor_state
+        <span class="tok-self">self</span>.metadata = metadata <span class="tok-kw">or</span> {}</code></pre>
+        </div>
+
+        <div class="primitive" data-reveal>
+          <div>
+            <h3 class="primitive-title">
+              <span class="primitive-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01"/><path d="M8 14c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5"/></svg>
+              </span>
+              <code>BaseAgent</code>
+            </h3>
+            <p>
+              Abstract base for every primitive. Subclasses set a
+              <code>name</code> and implement <code>process(input_data)</code>,
+              which must return a <code>LatentMessage</code>. Reasoner,
+              retriever, planner, and critic are the intended building blocks.
+              Reference implementations are not in the tree yet.
+            </p>
+          </div>
+          <pre class="code-block"><code><span class="tok-kw">class</span> <span class="tok-cls">BaseAgent</span>(<span class="tok-cls">ABC</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">__init__</span>(<span class="tok-self">self</span>, name: <span class="tok-type">str</span>):
+        <span class="tok-self">self</span>.name = name
+
+    <span class="tok-dec">@abstractmethod</span>
+    <span class="tok-kw">def</span> <span class="tok-fn">process</span>(<span class="tok-self">self</span>, input_data) -&gt; <span class="tok-cls">LatentMessage</span>:
+        ...</code></pre>
+        </div>
+
+        <div class="primitive" data-reveal>
+          <div>
+            <h3 class="primitive-title">
+              <span class="primitive-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5.25-3.4 8.1-8 10-4.6-1.9-8-4.75-8-10V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg>
+              </span>
+              <code>AsyncCircuitBreaker</code>
+            </h3>
+            <p>
+              Records <code>failure_threshold</code>,
+              <code>recovery_timeout</code>, and one of
+              <code>CLOSED</code>, <code>OPEN</code>, or
+              <code>HALF_OPEN</code>. Defaults are 3 failures and 10 seconds.
+              The <code>call()</code> wrapper and async execution are not
+              implemented.
+            </p>
+          </div>
+          <pre class="code-block"><code><span class="tok-kw">from</span> network.circuit_breaker <span class="tok-kw">import</span> <span class="tok-cls">AsyncCircuitBreaker</span>
+
+breaker = <span class="tok-cls">AsyncCircuitBreaker</span>(
+    failure_threshold=<span class="tok-num">3</span>,
+    recovery_timeout=<span class="tok-num">10.0</span>,
+)</code></pre>
+        </div>
+      </section>
+
+      <section class="wrap section" id="usage" data-reveal>
+        <p class="section-kicker">Usage</p>
+        <h2>Define a primitive, then read the tensor it returns.</h2>
+        <p class="section-lede">
+          The README examples use random tensors as stand-ins for a last-layer
+          KV cache. The same shape is what a real model extract would put on
+          the message.
+        </p>
+
+        <h3>Return a latent message</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy="#reasoner-code">Copy</button>
+          <pre class="code-block" id="reasoner-code"><code><span class="tok-kw">import</span> torch
+<span class="tok-kw">from</span> primitives.base <span class="tok-kw">import</span> <span class="tok-cls">BaseAgent</span>, <span class="tok-cls">LatentMessage</span>
+
+
+<span class="tok-kw">class</span> <span class="tok-cls">ReasonerAgent</span>(<span class="tok-cls">BaseAgent</span>):
+    <span class="tok-kw">def</span> <span class="tok-fn">process</span>(<span class="tok-self">self</span>, input_data) -&gt; <span class="tok-cls">LatentMessage</span>:
+        hidden_state = torch.<span class="tok-fn">randn</span>(<span class="tok-num">1</span>, <span class="tok-num">32</span>, <span class="tok-num">4096</span>)
+        <span class="tok-kw">return</span> <span class="tok-cls">LatentMessage</span>(
+            tensor_state=hidden_state,
+            metadata={<span class="tok-str">"source"</span>: <span class="tok-self">self</span>.name, <span class="tok-str">"kind"</span>: <span class="tok-str">"reasoning"</span>},
+        )
+
+
+agent = <span class="tok-cls">ReasonerAgent</span>(name=<span class="tok-str">"reasoner-1"</span>)
+msg = agent.<span class="tok-fn">process</span>(<span class="tok-str">"What is the capital of France?"</span>)
+<span class="tok-fn">print</span>(msg.tensor_state.shape)  <span class="tok-cm"># torch.Size([1, 32, 4096])</span></code></pre>
+        </div>
+
+        <h3>Consume the message downstream</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy="#handle-code">Copy</button>
+          <pre class="code-block" id="handle-code"><code><span class="tok-kw">def</span> <span class="tok-fn">handle</span>(msg: <span class="tok-cls">LatentMessage</span>):
+    source = msg.metadata.<span class="tok-fn">get</span>(<span class="tok-str">"source"</span>)
+    state = msg.tensor_state
+    <span class="tok-kw">return</span> state, source</code></pre>
+        </div>
+      </section>
+
+      <section class="wrap section" id="install" data-reveal>
+        <p class="section-kicker">Install</p>
+        <h2>Install from a clone.</h2>
+        <p class="section-lede">
+          There is no published wheel. Clone the repository and install the
+          local package.
+        </p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy="#install-code">Copy</button>
+          <pre class="code-block" id="install-code"><code><span class="tok-fn">git</span> clone https://github.com/szaranger/agent-primitives.git
+<span class="tok-fn">cd</span> agent-primitives
+<span class="tok-fn">pip</span> install -e .</code></pre>
+        </div>
+        <p>
+          <code>pyproject.toml</code> already lists the packages the planned
+          runtime will need: torch, transformers, grpcio, PyJWT, redis, and
+          python-consul. Today’s source imports torch for tensor state. gRPC,
+          Redis, Consul, and JWT signing are not wired up.
+        </p>
+      </section>
+
+      <section class="wrap section" id="status" data-reveal>
+        <p class="section-kicker">Status</p>
+        <h2>Scaffold first, transport later.</h2>
+        <p class="section-lede">
+          Treat the current files as a contract. Do not assume a remote agent
+          mesh is running behind them.
+        </p>
+        <div class="status-grid">
+          <div class="status-card" data-reveal>
+            <h3>In the tree</h3>
+            <ul class="status-list is-done">
+              <li><code>LatentMessage</code> and <code>BaseAgent</code></li>
+              <li>Circuit breaker state fields and the three named states</li>
+            </ul>
+          </div>
+          <div class="status-card" data-reveal>
+            <h3>Still planned</h3>
+            <ul class="status-list">
+              <li>Circuit breaker <code>call()</code> and async execution</li>
+              <li>gRPC service definitions and generated stubs</li>
+              <li>Redis-backed latent state caching</li>
+              <li>Consul service discovery</li>
+              <li>JWT-signed inter-agent authentication</li>
+              <li>Reference planner, retriever, and critic primitives</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>Built by Sean Amarasinghe. Apache-2.0. Source on <a class="inline-link-icon" href="https://github.com/szaranger/agent-primitives"><svg class="icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>.</p>
+        <p>Contributions should keep new primitives on the <code>BaseAgent</code> interface.</p>
+      </div>
+    </footer>
+
+    <script src="./site.js"></script>
+  </body>
+</html>
